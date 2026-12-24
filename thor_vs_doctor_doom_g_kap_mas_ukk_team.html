@@ -1,0 +1,2810 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UKK team — Thor vs. Doctor Doom: Güç Kapışması</title>
+  <style>
+    :root {
+      --bg-void: #04070e;
+      --bg-elevated: rgba(10, 17, 32, 0.92);
+      --border-subtle: rgba(148, 163, 184, 0.22);
+      --thor-blue: #38bdf8;
+      --thor-gold: #facc15;
+      --doom-green: #10b981;
+      --doom-bright: #34d399;
+      --witch-purple: #c084fc;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 8%, rgba(56, 189, 248, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 12%, rgba(16, 185, 129, 0.14), transparent 38%),
+        radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.05), transparent 55%),
+        linear-gradient(180deg, #04070e 0%, #070e1d 55%, #04070e 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .page-container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* =======================================================================
+       1. AÇILIŞ BÖLÜMÜ: UKK TEAM & YAPIMCILAR (U.KORAY)
+       ======================================================================= */
+    .opening-hero {
+      background:
+        linear-gradient(135deg, rgba(12, 21, 41, 0.95) 0%, rgba(7, 13, 26, 0.96) 60%, rgba(14, 28, 36, 0.94) 100%);
+      border: 1px solid rgba(250, 204, 21, 0.32);
+      border-radius: 18px;
+      padding: 18px 22px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .opening-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .studio-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .studio-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--thor-gold);
+    }
+
+    .studio-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--thor-gold);
+      box-shadow: 0 0 10px var(--thor-gold);
+    }
+
+    .ukk-team-title {
+      font-size: clamp(1.7rem, 4vw, 2.55rem);
+      font-weight: 950;
+      letter-spacing: 0.06em;
+      line-height: 1.08;
+      background: linear-gradient(90deg, #ffffff 0%, #fde047 45%, #38bdf8 85%, #34d399 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 28px rgba(250, 204, 21, 0.16);
+    }
+
+    .studio-tagline {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      max-width: 680px;
+    }
+
+    .hero-nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .hero-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 850;
+      text-decoration: none;
+      color: #050b16;
+      background: linear-gradient(135deg, #fde047 0%, #facc15 55%, #38bdf8 100%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 6px 22px rgba(250, 204, 21, 0.32);
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.15s ease;
+    }
+
+    .hero-btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.07);
+    }
+
+    .hero-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 750;
+      text-decoration: none;
+      color: #e2e8f0;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .hero-btn-secondary:hover {
+      background: rgba(51, 65, 85, 0.95);
+      border-color: rgba(250, 204, 21, 0.45);
+    }
+
+    .credits-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .credit-card {
+      background: rgba(6, 11, 22, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .credit-card.highlight {
+      border-color: rgba(250, 204, 21, 0.42);
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.08), rgba(6, 11, 22, 0.85));
+    }
+
+    .credit-role {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+    }
+
+    .credit-name {
+      font-size: 0.98rem;
+      font-weight: 850;
+      color: var(--thor-gold);
+    }
+
+    .credit-detail {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    /* =======================================================================
+       2. OYUN SAHNESİ, CAN VE KONTROL PANELLERİ
+       ======================================================================= */
+    .game-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .game-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 10px 16px;
+    }
+
+    .game-title-group h2 {
+      font-size: clamp(1rem, 2.2vw, 1.38rem);
+      font-weight: 850;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .thor-accent {
+      color: var(--thor-blue);
+    }
+
+    .doom-accent {
+      color: var(--doom-bright);
+    }
+
+    .gold-accent {
+      color: var(--thor-gold);
+    }
+
+    .game-title-group p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-chip {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: var(--thor-gold);
+      white-space: nowrap;
+    }
+
+    .util-btn {
+      font-size: 0.8rem;
+      font-weight: 750;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(30, 41, 59, 0.88);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .util-btn:hover {
+      background: rgba(51, 65, 85, 0.96);
+    }
+
+    .util-btn:active {
+      transform: scale(0.97);
+    }
+
+    .hp-board {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    .hp-column {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .hp-bar-outer {
+      width: 100%;
+      height: 15px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .hp-bar-thor {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #fde047);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+      transition: width 0.08s linear;
+    }
+
+    .hp-bar-doom {
+      height: 100%;
+      width: 100%;
+      margin-left: auto;
+      background: linear-gradient(270deg, #047857, #10b981, #6ee7b7);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+      transition: width 0.08s linear;
+    }
+
+    .clash-status-box {
+      text-align: center;
+      padding: 5px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      min-width: 132px;
+    }
+
+    .clash-status-label {
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .clash-status-value {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: var(--thor-gold);
+    }
+
+    .stage-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 310px;
+      max-height: 560px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.68);
+      background: #050914;
+    }
+
+    canvas#battleCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .victory-modal {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: radial-gradient(circle, rgba(4, 7, 15, 0.28) 0%, rgba(4, 7, 15, 0.72) 100%);
+      z-index: 12;
+    }
+
+    .victory-modal.show {
+      display: flex;
+    }
+
+    .victory-card {
+      background: rgba(8, 14, 28, 0.92);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      border-radius: 16px;
+      padding: 18px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      max-width: 440px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78);
+    }
+
+    .victory-headline {
+      font-size: clamp(1.35rem, 3vw, 2.05rem);
+      font-weight: 950;
+    }
+
+    .victory-desc {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .controls-layout {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .fighter-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .fighter-card.thor-card {
+      border-color: rgba(56, 189, 248, 0.34);
+    }
+
+    .fighter-card.doom-card {
+      border-color: rgba(16, 185, 129, 0.34);
+    }
+
+    .fighter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 850;
+      font-size: 0.9rem;
+    }
+
+    .power-badge {
+      font-variant-numeric: tabular-nums;
+      padding: 2px 9px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      font-size: 0.82rem;
+    }
+
+    input[type="range"].power-slider {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    input[type="range"].thor-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fef08a, #38bdf8);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.85);
+      cursor: pointer;
+    }
+
+    input[type="range"].doom-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #a7f3d0, #10b981);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.85);
+      cursor: pointer;
+    }
+
+    .hint-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    kbd {
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 0.72rem;
+      color: #f1f5f9;
+      font-family: inherit;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .skill-btn {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.77rem;
+      font-weight: 850;
+      cursor: pointer;
+      line-height: 1.25;
+      transition: transform 0.12s ease, filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    .skill-btn:hover:not(:disabled) {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .skill-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .skill-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-valhalla {
+      background: linear-gradient(135deg, #0369a1, #38bdf8 62%, #fde047);
+      color: #04101f;
+      border-color: rgba(254, 240, 138, 0.8);
+    }
+
+    .btn-yellow-bolt {
+      background: linear-gradient(135deg, #ca8a04, #facc15 65%, #fef08a);
+      color: #171203;
+      border-color: rgba(254, 249, 195, 0.85);
+    }
+
+    .btn-yellow-bolt.blessed {
+      background: linear-gradient(135deg, #ea580c, #fde047, #38bdf8);
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.8);
+    }
+
+    .btn-green-chain {
+      background: linear-gradient(135deg, #047857, #10b981 68%, #6ee7b7);
+      color: #031a12;
+      border-color: rgba(167, 243, 208, 0.8);
+    }
+
+    .btn-summon-witches {
+      background: linear-gradient(135deg, #6b21a8, #a855f7 60%, #facc15);
+      color: #ffffff;
+      border-color: rgba(245, 208, 254, 0.8);
+    }
+
+    .center-actions {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 4px;
+    }
+
+    .btn-reset {
+      background: linear-gradient(135deg, #991b1b, #ef4444);
+      color: #ffffff;
+      padding: 11px 18px;
+      font-size: 0.86rem;
+      border-color: rgba(254, 202, 202, 0.55);
+      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.35);
+      min-width: 120px;
+    }
+
+    .btn-preset {
+      background: rgba(30, 41, 59, 0.92);
+      color: #e2e8f0;
+      padding: 7px 11px;
+      font-size: 0.72rem;
+      border-color: rgba(148, 163, 184, 0.28);
+      min-width: 120px;
+    }
+
+    /* =======================================================================
+       3. YAPIMCILAR & REHBER ALT BÖLÜMÜ
+       ======================================================================= */
+    .footer-credits {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .footer-credits strong {
+      color: var(--text-main);
+    }
+
+    @media (max-width: 900px) {
+      .controls-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .center-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .hp-board {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .clash-status-box {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .opening-hero {
+        padding: 15px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <!-- AÇILIŞ BÖLÜMÜ: UKK TEAM & YAPIMCILAR (U.KORAY) -->
+    <header id="top" class="opening-hero" aria-label="UKK team ve Yapımcılar">
+      <div class="opening-top-row">
+        <div class="studio-brand">
+          <div class="studio-kicker">
+            <span class="studio-dot"></span>
+            <span>Resmi Web Simülasyonu</span>
+          </div>
+          <h1 class="ukk-team-title">UKK team</h1>
+          <p class="studio-tagline">
+            Tarayıcıda herkesin anında oynayabileceği <strong>Thor vs. Doctor Doom: Güç Kapışması</strong> web oyunu.
+            Latveria kalesi çatısında 0–150 güç kapışmaları, Valhalla yükselişleri ve cadı büyüleri seni bekliyor.
+          </p>
+        </div>
+
+        <nav class="hero-nav-actions" aria-label="Hızlı Geçiş">
+          <a href="#arena" class="hero-btn-primary">⚡ Oyuna Başla</a>
+          <a href="#yapimcilar" class="hero-btn-secondary">🎬 Yapımcılar</a>
+        </nav>
+      </div>
+
+      <div id="yapimcilar" class="credits-strip">
+        <div class="credit-card highlight">
+          <span class="credit-role">Yapımcılar</span>
+          <span class="credit-name">U.Koray</span>
+          <span class="credit-detail">Oyun Tasarımı, Sahne &amp; Efekt Yönetimi</span>
+        </div>
+        <div class="credit-card">
+          <span class="credit-role">Geliştirici Ekibi</span>
+          <span class="credit-name" style="color:#38bdf8">UKK team</span>
+          <span class="credit-detail">Web Sürümü, Etkileşim ve Ses Motoru</span>
+        </div>
+        <div class="credit-card">
+          <span class="credit-role">Oynanış Modu</span>
+          <span class="credit-name" style="color:#34d399">Herkese Açık Web</span>
+          <span class="credit-detail">Dokunmatik, Fare ve Klavye Desteği</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ANA OYUN SAHNESİ -->
+    <main id="arena" class="game-section" aria-label="Thor vs. Doctor Doom Oyunu">
+      <div class="game-topbar">
+        <div class="game-title-group">
+          <h2>
+            <span class="thor-accent">Thor</span>
+            <span class="gold-accent">vs.</span>
+            <span class="doom-accent">Doctor Doom</span>
+            <span>: Güç Kapışması</span>
+          </h2>
+          <p>Latveria Kalesi Çatısı • 0–150 Güç Barları • Valhalla, Şimşek &amp; İki Cadı</p>
+        </div>
+
+        <div class="topbar-right">
+          <div id="statusBadge" class="status-chip">Savaş Hazır</div>
+          <button id="muteBtn" type="button" class="util-btn" aria-label="Ses Aç/Kapat">🔊 Ses Açık</button>
+        </div>
+      </div>
+
+      <!-- CAN BARLARI -->
+      <section class="hp-board" aria-label="Can Barları">
+        <div class="hp-column">
+          <div class="hp-header">
+            <span class="thor-accent">⚡ THOR CANI</span>
+            <span id="thorHpText" class="gold-accent">100 / 100</span>
+          </div>
+          <div class="hp-bar-outer">
+            <div id="thorHpBar" class="hp-bar-thor"></div>
+          </div>
+        </div>
+
+        <div class="clash-status-box">
+          <div class="clash-status-label">Kapışma Durumu</div>
+          <div id="clashStateText" class="clash-status-value">DENGE (0 - 0)</div>
+        </div>
+
+        <div class="hp-column">
+          <div class="hp-header">
+            <span class="doom-accent">🔮 DOCTOR DOOM CANI</span>
+            <span id="doomHpText" class="doom-accent">100 / 100</span>
+          </div>
+          <div class="hp-bar-outer">
+            <div id="doomHpBar" class="hp-bar-doom"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CANVAS SAHNESİ -->
+      <section class="stage-box" aria-label="Savaş Sahnesi">
+        <canvas id="battleCanvas" width="1080" height="560"></canvas>
+
+        <div id="victoryModal" class="victory-modal" role="dialog" aria-live="polite">
+          <div class="victory-card">
+            <div id="victoryHeadline" class="victory-headline">KAZANAN</div>
+            <div id="victoryDesc" class="victory-desc">Oyun otomatik olarak yeniden başlayacak...</div>
+            <button id="modalResetBtn" type="button" class="skill-btn btn-reset">Resetle</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- GÜÇ BARLARI & ÖZEL YETENEKLER -->
+      <section class="controls-layout" aria-label="Güç ve Saldırı Kontrolleri">
+        <!-- THOR KONTROLLERİ -->
+        <div class="fighter-card thor-card">
+          <div class="fighter-top">
+            <span class="thor-accent">⚡ Thor — Yıldırım Gücü (0–150)</span>
+            <span id="thorPowerLabel" class="power-badge gold-accent">0 / 150</span>
+          </div>
+          <input id="thorSlider" class="power-slider thor-slider" type="range" min="0" max="150" step="1" value="0" />
+          <div class="hint-line">
+            <span>Klavye: <kbd>A</kbd> Azalt • <kbd>D</kbd> Artır</span>
+            <span id="thorShareText" class="thor-accent">İtki: %50</span>
+          </div>
+          <div class="skills-grid">
+            <button id="valhallaBtn" type="button" class="skill-btn btn-valhalla">
+              🌌 Valhalla'ya Yükselme
+            </button>
+            <button id="yellowBoltBtn" type="button" class="skill-btn btn-yellow-bolt">
+              ⚡ Sarı Şimşek Düşürüşü (Mjolnir)
+            </button>
+          </div>
+        </div>
+
+        <!-- MERKEZ KONTROLLER -->
+        <div class="center-actions">
+          <button id="resetBtn" type="button" class="skill-btn btn-reset">Resetle</button>
+          <button id="equalBtn" type="button" class="skill-btn btn-preset">Eşitle (75 / 75)</button>
+          <button id="supernovaBtn" type="button" class="skill-btn btn-preset">150 vs 150 Patlama</button>
+        </div>
+
+        <!-- DOOM KONTROLLERİ -->
+        <div class="fighter-card doom-card">
+          <div class="fighter-top">
+            <span class="doom-accent">🔮 Doctor Doom — Büyü/Plazma Gücü (0–150)</span>
+            <span id="doomPowerLabel" class="power-badge doom-accent">0 / 150</span>
+          </div>
+          <input id="doomSlider" class="power-slider doom-slider" type="range" min="0" max="150" step="1" value="0" />
+          <div class="hint-line">
+            <span>Klavye: <kbd>←</kbd> Azalt • <kbd>→</kbd> Artır</span>
+            <span id="doomShareText" class="doom-accent">İtki: %50</span>
+          </div>
+          <div class="skills-grid">
+            <button id="greenChainBtn" type="button" class="skill-btn btn-green-chain">
+              🌀 Yeşil Büyü Sarmalı (Zincir)
+            </button>
+            <button id="summonWitchesBtn" type="button" class="skill-btn btn-summon-witches">
+              🧙‍♀️ İki Cadı Çağır
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ALT BİLGİ / YAPIMCILAR -->
+    <footer class="footer-credits">
+      <div>
+        <strong>UKK team</strong> • Yapımcılar: <strong class="gold-accent">U.Koray</strong>
+      </div>
+      <div>
+        Tüm ses efektleri Web Audio API ile gerçek zamanlı üretilir; harici dosya gerektirmez.
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // =========================================================================
+      // 1. WEB AUDIO API SES MOTORU (TELİFSİZ & TAM ÇEVRİMDIŞI)
+      // =========================================================================
+      class AudioEngine {
+        constructor() {
+          this.ctx = null;
+          this.master = null;
+          this.muted = false;
+          this.noiseBuffer = null;
+
+          this.clashGain = null;
+          this.clashOscA = null;
+          this.clashOscB = null;
+          this.clashFilter = null;
+
+          this.windGain = null;
+          this.windFilter = null;
+        }
+
+        unlock() {
+          if (this.ctx) {
+            if (this.ctx.state === "suspended") {
+              this.ctx.resume().catch(() => {});
+            }
+            return Boolean(this.ctx);
+          }
+
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) {
+            return false;
+          }
+
+          try {
+            this.ctx = new AudioCtx();
+            this.master = this.ctx.createGain();
+            this.master.gain.value = this.muted ? 0 : 0.44;
+            this.master.connect(this.ctx.destination);
+
+            // Çok amaçlı gürültü tamponu (şimşek, rüzgar, patlama)
+            const len = this.ctx.sampleRate * 2;
+            this.noiseBuffer = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+            const ch = this.noiseBuffer.getChannelData(0);
+            for (let i = 0; i < len; i++) {
+              ch[i] = Math.random() * 2 - 1;
+            }
+
+            // Sürekli güç kapışması rezonansı
+            this.clashFilter = this.ctx.createBiquadFilter();
+            this.clashFilter.type = "lowpass";
+            this.clashFilter.frequency.value = 280;
+
+            this.clashGain = this.ctx.createGain();
+            this.clashGain.gain.value = 0.0001;
+
+            this.clashOscA = this.ctx.createOscillator();
+            this.clashOscA.type = "sawtooth";
+            this.clashOscA.frequency.value = 65;
+
+            this.clashOscB = this.ctx.createOscillator();
+            this.clashOscB.type = "triangle";
+            this.clashOscB.frequency.value = 98;
+
+            this.clashOscA.connect(this.clashFilter);
+            this.clashOscB.connect(this.clashFilter);
+            this.clashFilter.connect(this.clashGain);
+            this.clashGain.connect(this.master);
+
+            this.clashOscA.start();
+            this.clashOscB.start();
+
+            // Harita rüzgarı kanalı
+            const windSrc = this.ctx.createBufferSource();
+            windSrc.buffer = this.noiseBuffer;
+            windSrc.loop = true;
+
+            this.windFilter = this.ctx.createBiquadFilter();
+            this.windFilter.type = "bandpass";
+            this.windFilter.frequency.value = 420;
+            this.windFilter.Q.value = 1.7;
+
+            this.windGain = this.ctx.createGain();
+            this.windGain.gain.value = 0.0001;
+
+            windSrc.connect(this.windFilter);
+            this.windFilter.connect(this.windGain);
+            this.windGain.connect(this.master);
+            windSrc.start();
+
+            return true;
+          } catch (err) {
+            return false;
+          }
+        }
+
+        setMuted(mute) {
+          this.muted = Boolean(mute);
+          if (this.master && this.ctx) {
+            this.master.gain.setTargetAtTime(this.muted ? 0 : 0.44, this.ctx.currentTime, 0.04);
+          }
+        }
+
+        syncStreams(thorPower, doomPower, windLevel) {
+          if (!this.ctx || !this.clashGain || !this.windGain) return;
+          const now = this.ctx.currentTime;
+          const sum = Math.min(300, thorPower + doomPower);
+
+          const targetHum = sum > 1 ? Math.min(0.26, (sum / 300) * 0.24) : 0.0001;
+          this.clashGain.gain.setTargetAtTime(targetHum, now, 0.06);
+          this.clashFilter.frequency.setTargetAtTime(200 + (sum / 300) * 920, now, 0.06);
+          this.clashOscA.frequency.setTargetAtTime(60 + (thorPower / 150) * 60, now, 0.06);
+          this.clashOscB.frequency.setTargetAtTime(92 + (doomPower / 150) * 68, now, 0.06);
+
+          const clampedWind = Math.max(0, Math.min(1, windLevel));
+          const targetWind = clampedWind > 0.02 ? clampedWind * 0.36 : 0.0001;
+          this.windGain.gain.setTargetAtTime(targetWind, now, 0.08);
+          this.windFilter.frequency.setTargetAtTime(310 + clampedWind * 640, now, 0.08);
+        }
+
+        playLightning(powerScale = 1) {
+          if (!this.unlock() || this.muted || !this.noiseBuffer) return;
+          const now = this.ctx.currentTime;
+
+          const sub = this.ctx.createOscillator();
+          const subGain = this.ctx.createGain();
+          sub.type = "sine";
+          sub.frequency.setValueAtTime(96, now);
+          sub.frequency.exponentialRampToValueAtTime(24, now + 0.85);
+          subGain.gain.setValueAtTime(Math.min(0.68, 0.42 * powerScale), now);
+          subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+          sub.connect(subGain);
+          subGain.connect(this.master);
+          sub.start(now);
+          sub.stop(now + 0.92);
+
+          const crackle = this.ctx.createBufferSource();
+          crackle.buffer = this.noiseBuffer;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(1750, now);
+          filter.frequency.exponentialRampToValueAtTime(240, now + 0.62);
+          filter.Q.value = 0.75;
+
+          const cGain = this.ctx.createGain();
+          cGain.gain.setValueAtTime(Math.min(0.55, 0.38 * powerScale), now);
+          cGain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+
+          crackle.connect(filter);
+          filter.connect(cGain);
+          cGain.connect(this.master);
+          crackle.start(now);
+          crackle.stop(now + 0.68);
+        }
+
+        playSpellCast(bright = false) {
+          if (!this.unlock() || this.muted || !this.noiseBuffer) return;
+          const now = this.ctx.currentTime;
+
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.noiseBuffer;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(bright ? 820 : 360, now);
+          filter.frequency.exponentialRampToValueAtTime(bright ? 2100 : 1200, now + 0.24);
+          filter.frequency.exponentialRampToValueAtTime(320, now + 0.58);
+          filter.Q.value = 2.2;
+
+          const gain = this.ctx.createGain();
+          gain.gain.setValueAtTime(0.01, now);
+          gain.gain.linearRampToValueAtTime(0.35, now + 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.master);
+          src.start(now);
+          src.stop(now + 0.62);
+
+          const tone = this.ctx.createOscillator();
+          const tGain = this.ctx.createGain();
+          tone.type = "triangle";
+          tone.frequency.setValueAtTime(bright ? 420 : 210, now);
+          tone.frequency.exponentialRampToValueAtTime(bright ? 840 : 320, now + 0.45);
+          tGain.gain.setValueAtTime(0.14, now);
+          tGain.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+          tone.connect(tGain);
+          tGain.connect(this.master);
+          tone.start(now);
+          tone.stop(now + 0.5);
+        }
+
+        playSupernova() {
+          if (!this.unlock() || this.muted || !this.noiseBuffer) return;
+          const now = this.ctx.currentTime;
+
+          const boom = this.ctx.createOscillator();
+          const bGain = this.ctx.createGain();
+          boom.type = "sawtooth";
+          boom.frequency.setValueAtTime(130, now);
+          boom.frequency.exponentialRampToValueAtTime(20, now + 1.3);
+          bGain.gain.setValueAtTime(0.75, now);
+          bGain.gain.exponentialRampToValueAtTime(0.001, now + 1.35);
+          boom.connect(bGain);
+          bGain.connect(this.master);
+          boom.start(now);
+          boom.stop(now + 1.4);
+
+          const blast = this.ctx.createBufferSource();
+          blast.buffer = this.noiseBuffer;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(2900, now);
+          filter.frequency.exponentialRampToValueAtTime(110, now + 1.2);
+
+          const nGain = this.ctx.createGain();
+          nGain.gain.setValueAtTime(0.65, now);
+          nGain.gain.exponentialRampToValueAtTime(0.001, now + 1.25);
+
+          blast.connect(filter);
+          filter.connect(nGain);
+          nGain.connect(this.master);
+          blast.start(now);
+          blast.stop(now + 1.3);
+        }
+
+        playVictoryFanfare(thorWon) {
+          if (!this.unlock() || this.muted) return;
+          const now = this.ctx.currentTime;
+          const chord = thorWon
+            ? [261.63, 329.63, 392.0, 523.25]
+            : [196.0, 233.08, 293.66, 392.0];
+
+          chord.forEach((freq, i) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = thorWon ? "triangle" : "sawtooth";
+            const start = now + i * 0.08;
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.linearRampToValueAtTime(0.14, start + 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.95);
+            osc.connect(gain);
+            gain.connect(this.master);
+            osc.start(start);
+            osc.stop(start + 1.0);
+          });
+        }
+      }
+
+      const audio = new AudioEngine();
+
+      // =========================================================================
+      // 2. DOM REFERANSLARI & SİMÜLASYON DURUMU
+      // =========================================================================
+      const canvas = document.getElementById("battleCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const thorSlider = document.getElementById("thorSlider");
+      const doomSlider = document.getElementById("doomSlider");
+      const thorPowerLabel = document.getElementById("thorPowerLabel");
+      const doomPowerLabel = document.getElementById("doomPowerLabel");
+      const thorShareText = document.getElementById("thorShareText");
+      const doomShareText = document.getElementById("doomShareText");
+
+      const thorHpBar = document.getElementById("thorHpBar");
+      const doomHpBar = document.getElementById("doomHpBar");
+      const thorHpText = document.getElementById("thorHpText");
+      const doomHpText = document.getElementById("doomHpText");
+      const clashStateText = document.getElementById("clashStateText");
+      const statusBadge = document.getElementById("statusBadge");
+
+      const valhallaBtn = document.getElementById("valhallaBtn");
+      const yellowBoltBtn = document.getElementById("yellowBoltBtn");
+      const greenChainBtn = document.getElementById("greenChainBtn");
+      const summonWitchesBtn = document.getElementById("summonWitchesBtn");
+
+      const resetBtn = document.getElementById("resetBtn");
+      const modalResetBtn = document.getElementById("modalResetBtn");
+      const equalBtn = document.getElementById("equalBtn");
+      const supernovaBtn = document.getElementById("supernovaBtn");
+      const muteBtn = document.getElementById("muteBtn");
+
+      const victoryModal = document.getElementById("victoryModal");
+      const victoryHeadline = document.getElementById("victoryHeadline");
+      const victoryDesc = document.getElementById("victoryDesc");
+
+      const MAX_POWER = 150;
+      const MAX_HP = 100;
+
+      let stageW = 1080;
+      let stageH = 560;
+      let groundY = 462;
+
+      function createFreshState() {
+        return {
+          time: 0,
+          phase: "fighting", // "fighting" | "buildup" | "exploding" | "victory"
+          thorPower: 0,
+          doomPower: 0,
+          thorHp: MAX_HP,
+          doomHp: MAX_HP,
+          clashPos: 0.5,
+
+          buildupTimer: 0,
+          explosionTimer: 0,
+          explosionRadius: 20,
+          victoryTimer: 0,
+          restartCountdown: 6,
+
+          winner: null, // "thor" | "doom" | null
+          loserAscent: 0,
+          loserOpacity: 1,
+
+          // Thor yetenekleri
+          valhallaTimer: 0,
+          valhallaDuration: 2.8,
+          valhallaCooldown: 0,
+          odinBlessingReady: false,
+          yellowStrikeCooldown: 0,
+          yellowStrikeAnimTimer: 0,
+          yellowStrikeEmpowered: false,
+          doomDownTimer: 0,
+
+          // Doom yetenekleri
+          greenChainCooldown: 0,
+          greenChainAnimTimer: 0,
+          thorDownTimer: 0,
+          witchesCooldown: 0,
+          witchesBindTimer: 0,
+
+          // Zafer & çevre efektleri
+          doomAscent: 0,
+          doomSpellTextAlpha: 0,
+          windStrength: 0,
+          screenShake: 0,
+          groundShake: 0,
+          lightningFlash: 0,
+          skyBoltTimer: 0,
+
+          // Efekt koleksiyonları
+          rainDrops: [],
+          ripples: [],
+          clouds: [],
+          mistBands: [],
+          windStreaks: [],
+          sparks: [],
+          goldenSparkles: [],
+          shockwaves: [],
+          bolts: [],
+
+          keys: {
+            a: false,
+            d: false,
+            arrowLeft: false,
+            arrowRight: false
+          }
+        };
+      }
+
+      const state = createFreshState();
+
+      function buildAtmosphere() {
+        state.rainDrops = [];
+        const count = Math.max(75, Math.floor(stageW / 11));
+        for (let i = 0; i < count; i++) {
+          state.rainDrops.push({
+            x: Math.random() * (stageW + 180),
+            y: Math.random() * stageH,
+            len: 12 + Math.random() * 14,
+            speed: 460 + Math.random() * 240,
+            alpha: 0.16 + Math.random() * 0.24
+          });
+        }
+
+        state.clouds = [
+          { x: stageW * 0.12, y: stageH * 0.14, rx: 150, ry: 38, speed: 12, shade: "#141e33" },
+          { x: stageW * 0.42, y: stageH * 0.11, rx: 190, ry: 44, speed: 16, shade: "#101829" },
+          { x: stageW * 0.74, y: stageH * 0.15, rx: 165, ry: 40, speed: 14, shade: "#152036" },
+          { x: stageW * 0.95, y: stageH * 0.12, rx: 135, ry: 35, speed: 11, shade: "#0f1727" }
+        ];
+
+        state.mistBands = [
+          { x: stageW * 0.2, y: groundY - 22, rx: 220, ry: 18, speed: 24, alpha: 0.12 },
+          { x: stageW * 0.65, y: groundY - 14, rx: 250, ry: 20, speed: 30, alpha: 0.11 }
+        ];
+
+        state.windStreaks = [];
+        for (let i = 0; i < 40; i++) {
+          state.windStreaks.push({
+            x: Math.random() * stageW,
+            y: 26 + Math.random() * (groundY - 36),
+            len: 55 + Math.random() * 120,
+            speed: 540 + Math.random() * 460,
+            alpha: 0.16 + Math.random() * 0.36
+          });
+        }
+      }
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const safeW = rect.width > 60 ? rect.width : 1080;
+        const safeH = rect.height > 60 ? rect.height : 560;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        stageW = safeW;
+        stageH = safeH;
+        groundY = Math.round(stageH * 0.825);
+
+        canvas.width = Math.max(1, Math.floor(stageW * dpr));
+        canvas.height = Math.max(1, Math.floor(stageH * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        buildAtmosphere();
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+
+      // =========================================================================
+      // 3. UI SENKRONİZASYONU & SIFIRLAMA
+      // =========================================================================
+      function syncUi() {
+        thorSlider.value = String(Math.round(state.thorPower));
+        doomSlider.value = String(Math.round(state.doomPower));
+
+        thorPowerLabel.textContent = `${Math.round(state.thorPower)} / ${MAX_POWER}`;
+        doomPowerLabel.textContent = `${Math.round(state.doomPower)} / ${MAX_POWER}`;
+
+        const sum = state.thorPower + state.doomPower;
+        const thorPct = sum > 0 ? Math.round((state.thorPower / sum) * 100) : 50;
+        const doomPct = sum > 0 ? 100 - thorPct : 50;
+
+        thorShareText.textContent = `İtki: %${thorPct}`;
+        doomShareText.textContent = `İtki: %${doomPct}`;
+
+        const tHpPct = Math.max(0, Math.min(100, (state.thorHp / MAX_HP) * 100));
+        const dHpPct = Math.max(0, Math.min(100, (state.doomHp / MAX_HP) * 100));
+
+        thorHpBar.style.width = `${tHpPct}%`;
+        doomHpBar.style.width = `${dHpPct}%`;
+
+        thorHpText.textContent = `${Math.ceil(state.thorHp)} / ${MAX_HP}`;
+        doomHpText.textContent = `${Math.ceil(state.doomHp)} / ${MAX_HP}`;
+
+        if (state.phase === "buildup") {
+          clashStateText.textContent = "150 vs 150 KRİTİK!";
+          clashStateText.style.color = "#fde047";
+          statusBadge.textContent = "Süpernova Yükleniyor!";
+        } else if (state.phase === "exploding") {
+          clashStateText.textContent = "BÜYÜK PATLAMA!";
+          clashStateText.style.color = "#fb7185";
+          statusBadge.textContent = "Enerji Patlaması";
+        } else if (state.phase === "victory") {
+          clashStateText.textContent = state.winner === "thor" ? "THOR KAZANDI" : "Doom win";
+          clashStateText.style.color = state.winner === "thor" ? "#38bdf8" : "#34d399";
+          statusBadge.textContent = "Tur Bitti";
+        } else if (state.valhallaTimer > 0) {
+          clashStateText.textContent = "VALHALLA YÜKSELİŞİ";
+          clashStateText.style.color = "#fde047";
+          statusBadge.textContent = "Odin'in Ruhu İniyor";
+        } else if (state.odinBlessingReady) {
+          clashStateText.textContent = "ÇEKİÇ %50 HASAR HAZIR";
+          clashStateText.style.color = "#fde047";
+          statusBadge.textContent = "Odin Gücü Hazır";
+        } else if (state.witchesBindTimer > 0) {
+          clashStateText.textContent = "CADILAR BAĞLADI";
+          clashStateText.style.color = "#e879f9";
+          statusBadge.textContent = "Thor Bağlandı";
+        } else if (state.thorPower > state.doomPower) {
+          clashStateText.textContent = `THOR ÖNDE (+${Math.round(state.thorPower - state.doomPower)})`;
+          clashStateText.style.color = "#38bdf8";
+          statusBadge.textContent = "Kapışma Sürüyor";
+        } else if (state.doomPower > state.thorPower) {
+          clashStateText.textContent = `DOOM ÖNDE (+${Math.round(state.doomPower - state.thorPower)})`;
+          clashStateText.style.color = "#34d399";
+          statusBadge.textContent = "Kapışma Sürüyor";
+        } else {
+          clashStateText.textContent = `DENGE (${Math.round(state.thorPower)} - ${Math.round(state.doomPower)})`;
+          clashStateText.style.color = "#facc15";
+          statusBadge.textContent = "Savaş Hazır";
+        }
+
+        const activeFight = state.phase === "fighting";
+        thorSlider.disabled = !activeFight;
+        doomSlider.disabled = !activeFight;
+        equalBtn.disabled = !activeFight;
+        supernovaBtn.disabled = !activeFight;
+
+        valhallaBtn.disabled = !activeFight || state.valhallaCooldown > 0 || state.valhallaTimer > 0;
+        valhallaBtn.textContent = state.valhallaCooldown > 0
+          ? `🌌 Valhalla (${state.valhallaCooldown.toFixed(1)}s)`
+          : "🌌 Valhalla'ya Yükselme";
+
+        yellowBoltBtn.disabled = !activeFight || state.yellowStrikeCooldown > 0 || state.thorDownTimer > 0 || state.valhallaTimer > 0;
+        if (state.yellowStrikeCooldown > 0) {
+          yellowBoltBtn.textContent = `⚡ Çekiç (${state.yellowStrikeCooldown.toFixed(1)}s)`;
+        } else if (state.odinBlessingReady) {
+          yellowBoltBtn.textContent = "⚡ GÜÇLÜ ÇEKİÇ (%50 CAN!)";
+        } else {
+          yellowBoltBtn.textContent = "⚡ Sarı Şimşek Düşürüşü (Mjolnir)";
+        }
+        yellowBoltBtn.classList.toggle("blessed", Boolean(state.odinBlessingReady && !yellowBoltBtn.disabled));
+
+        greenChainBtn.disabled = !activeFight || state.greenChainCooldown > 0 || state.doomDownTimer > 0;
+        greenChainBtn.textContent = state.greenChainCooldown > 0
+          ? `🌀 Zincir (${state.greenChainCooldown.toFixed(1)}s)`
+          : "🌀 Yeşil Büyü Sarmalı (Zincir)";
+
+        summonWitchesBtn.disabled = !activeFight || state.witchesCooldown > 0 || state.witchesBindTimer > 0;
+        summonWitchesBtn.textContent = state.witchesCooldown > 0
+          ? `🧙‍♀️ Cadılar (${state.witchesCooldown.toFixed(1)}s)`
+          : "🧙‍♀️ İki Cadı Çağır";
+      }
+
+      function resetSimulation() {
+        audio.unlock();
+        const fresh = createFreshState();
+        Object.assign(state, fresh);
+        buildAtmosphere();
+        victoryModal.classList.remove("show");
+        syncUi();
+      }
+
+      // =========================================================================
+      // 4. ZAFER, YETENEKLER & EFEKT ÜRETİCİLERİ
+      // =========================================================================
+      function getAnchors() {
+        const thorX = Math.max(110, Math.min(205, stageW * 0.17));
+        const doomX = Math.min(stageW - 110, Math.max(stageW - 205, stageW * 0.83));
+        return { thorX, doomX };
+      }
+
+      function finishMatch(winnerSide) {
+        if (state.phase === "victory") return;
+        state.phase = "victory";
+        state.winner = winnerSide;
+        state.victoryTimer = 0;
+        state.loserAscent = 0;
+        state.loserOpacity = 1;
+        state.doomAscent = 0;
+        state.doomSpellTextAlpha = 0;
+        state.windStrength = winnerSide === "doom" ? 1 : 0.25;
+        state.screenShake = 22;
+        state.lightningFlash = 0.85;
+        state.valhallaTimer = 0;
+        state.witchesBindTimer = 0;
+
+        if (winnerSide === "thor") {
+          state.doomHp = 0;
+          victoryHeadline.textContent = "⚡ THOR KAZANDI!";
+          victoryHeadline.style.color = "#38bdf8";
+          victoryDesc.textContent = "Mjolnir göğe kalktı, şimşekler çaktı! Yeniden başlıyor...";
+        } else {
+          state.thorHp = 0;
+          victoryHeadline.textContent = "🔮 Doom win";
+          victoryHeadline.style.color = "#34d399";
+          victoryDesc.textContent = "Doctor Doom yükseldi ve rüzgar esti! Yeniden başlıyor...";
+        }
+
+        audio.playVictoryFanfare(winnerSide === "thor");
+        audio.playLightning(1.2);
+        victoryModal.classList.add("show");
+        syncUi();
+      }
+
+      function decideSupernovaWinner() {
+        if (state.thorPower > state.doomPower) {
+          finishMatch("thor");
+        } else if (state.doomPower > state.thorPower) {
+          finishMatch("doom");
+        } else if (state.thorHp >= state.doomHp) {
+          finishMatch("thor");
+        } else {
+          finishMatch("doom");
+        }
+      }
+
+      function emitSparks(x, y, count, colors, maxSpeed = 320, upBias = 140) {
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 45 + Math.random() * maxSpeed;
+          state.sparks.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - upBias,
+            radius: 2 + Math.random() * 3.8,
+            life: 0.35 + Math.random() * 0.45,
+            maxLife: 0.8,
+            color: colors[i % colors.length]
+          });
+        }
+      }
+
+      function emitGoldenSparkles(x, y, count = 24) {
+        const golds = ["#fef08a", "#fde047", "#facc15", "#ffffff"];
+        for (let i = 0; i < count; i++) {
+          state.goldenSparkles.push({
+            x: x + (Math.random() - 0.5) * 86,
+            y: y + (Math.random() - 0.5) * 110,
+            vx: (Math.random() - 0.5) * 48,
+            vy: -(55 + Math.random() * 115),
+            radius: 2 + Math.random() * 3.8,
+            life: 0.65 + Math.random() * 0.7,
+            maxLife: 1.35,
+            color: golds[i % golds.length]
+          });
+        }
+      }
+
+      function addWave(x, y, maxR, color, duration = 0.65) {
+        state.shockwaves.push({
+          x,
+          y,
+          r: 8,
+          maxR,
+          life: duration,
+          maxLife: duration,
+          color
+        });
+      }
+
+      function addArcBolt(x1, y1, x2, y2, color, glow, width = 3.5, ttl = 0.2) {
+        state.bolts.push({
+          x1,
+          y1,
+          x2,
+          y2,
+          color,
+          glow,
+          width,
+          life: ttl,
+          maxLife: ttl
+        });
+      }
+
+      function triggerValhalla() {
+        audio.unlock();
+        if (state.phase !== "fighting" || state.valhallaCooldown > 0 || state.valhallaTimer > 0) return;
+
+        const { thorX } = getAnchors();
+        state.valhallaCooldown = 6.5;
+        state.valhallaTimer = state.valhallaDuration;
+        state.odinBlessingReady = false;
+        state.lightningFlash = 0.9;
+        state.screenShake = 16;
+
+        audio.playLightning(1.1);
+        audio.playSpellCast(true);
+        emitGoldenSparkles(thorX, groundY - 85, 30);
+        addWave(thorX, groundY - 50, 145, "#fde047", 0.65);
+        syncUi();
+      }
+
+      function triggerYellowHammerStrike() {
+        audio.unlock();
+        if (state.phase !== "fighting" || state.yellowStrikeCooldown > 0 || state.thorDownTimer > 0 || state.valhallaTimer > 0) {
+          return;
+        }
+
+        const { thorX, doomX } = getAnchors();
+        const empowered = Boolean(state.odinBlessingReady);
+        const dmg = empowered ? MAX_HP * 0.5 : 18;
+
+        state.odinBlessingReady = false;
+        state.yellowStrikeEmpowered = empowered;
+        state.yellowStrikeCooldown = 4.0;
+        state.yellowStrikeAnimTimer = empowered ? 0.95 : 0.7;
+        state.doomDownTimer = empowered ? 2.6 : 2.2;
+        state.doomHp = Math.max(0, state.doomHp - dmg);
+
+        state.lightningFlash = empowered ? 1.0 : 0.85;
+        state.screenShake = empowered ? 44 : 28;
+        state.groundShake = empowered ? 1.5 : 1.0;
+
+        audio.playLightning(empowered ? 1.45 : 1.0);
+        addArcBolt(doomX - 18, 0, doomX, groundY - 12, "#ffffff", "#facc15", empowered ? 7.5 : 5, 0.35);
+        addArcBolt(thorX + 24, groundY - 125, doomX, groundY - 24, "#fef08a", "#eab308", empowered ? 6 : 4, 0.28);
+
+        emitSparks(doomX, groundY - 35, empowered ? 85 : 45, ["#ffffff", "#fde047", "#facc15"], empowered ? 460 : 340, 260);
+        emitSparks(doomX, groundY - 6, empowered ? 50 : 28, ["#94a3b8", "#64748b", "#cbd5e1"], 280, 340);
+        addWave(doomX, groundY - 12, empowered ? 230 : 155, "#fde047", 0.75);
+
+        if (state.doomHp <= 0) {
+          finishMatch("thor");
+        } else {
+          syncUi();
+        }
+      }
+
+      function triggerGreenChain() {
+        audio.unlock();
+        if (state.phase !== "fighting" || state.greenChainCooldown > 0 || state.doomDownTimer > 0) return;
+
+        const { thorX, doomX } = getAnchors();
+        state.greenChainCooldown = 4.0;
+        state.greenChainAnimTimer = 0.75;
+        state.thorDownTimer = 2.2;
+        state.thorHp = Math.max(0, state.thorHp - 18);
+        state.screenShake = 18;
+
+        audio.playSpellCast(false);
+        addArcBolt(doomX - 14, groundY - 82, thorX + 12, groundY - 65, "#d1fae5", "#10b981", 4.5, 0.32);
+        emitSparks(thorX, groundY - 60, 46, ["#10b981", "#34d399", "#a7f3d0"], 300, 120);
+        addWave(thorX, groundY - 50, 145, "#10b981", 0.65);
+
+        if (state.thorHp <= 0) {
+          finishMatch("doom");
+        } else {
+          syncUi();
+        }
+      }
+
+      function triggerSummonWitches() {
+        audio.unlock();
+        if (state.phase !== "fighting" || state.witchesCooldown > 0 || state.witchesBindTimer > 0) return;
+
+        const { thorX } = getAnchors();
+        state.witchesCooldown = 6.0;
+        state.witchesBindTimer = 3.8;
+        state.screenShake = 14;
+
+        audio.playSpellCast(true);
+        emitSparks(Math.max(24, thorX - 34), groundY - 70, 28, ["#facc15", "#fef08a", "#e2e8f0"], 210, 90);
+        emitSparks(Math.max(14, thorX - 64), groundY - 70, 28, ["#c084fc", "#a855f7", "#f3e8ff"], 210, 90);
+        syncUi();
+      }
+
+      // =========================================================================
+      // 5. OLAY DİNLEYİCİLERİ
+      // =========================================================================
+      thorSlider.addEventListener("input", (e) => {
+        audio.unlock();
+        if (state.phase !== "fighting") return;
+        state.thorPower = Math.max(0, Math.min(MAX_POWER, Number(e.target.value) || 0));
+        syncUi();
+      });
+
+      doomSlider.addEventListener("input", (e) => {
+        audio.unlock();
+        if (state.phase !== "fighting") return;
+        state.doomPower = Math.max(0, Math.min(MAX_POWER, Number(e.target.value) || 0));
+        syncUi();
+      });
+
+      valhallaBtn.addEventListener("click", triggerValhalla);
+      yellowBoltBtn.addEventListener("click", triggerYellowHammerStrike);
+      greenChainBtn.addEventListener("click", triggerGreenChain);
+      summonWitchesBtn.addEventListener("click", triggerSummonWitches);
+
+      resetBtn.addEventListener("click", resetSimulation);
+      modalResetBtn.addEventListener("click", resetSimulation);
+
+      equalBtn.addEventListener("click", () => {
+        audio.unlock();
+        if (state.phase !== "fighting") return;
+        state.thorPower = 75;
+        state.doomPower = 75;
+        syncUi();
+      });
+
+      supernovaBtn.addEventListener("click", () => {
+        audio.unlock();
+        if (state.phase !== "fighting") return;
+        state.thorPower = MAX_POWER;
+        state.doomPower = MAX_POWER;
+        syncUi();
+      });
+
+      muteBtn.addEventListener("click", () => {
+        audio.unlock();
+        audio.setMuted(!audio.muted);
+        muteBtn.textContent = audio.muted ? "🔇 Ses Kapalı" : "🔊 Ses Açık";
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (["ArrowLeft", "ArrowRight"].includes(e.code)) {
+          e.preventDefault();
+        }
+        audio.unlock();
+        const k = e.key.toLowerCase();
+        if (k === "a") state.keys.a = true;
+        if (k === "d") state.keys.d = true;
+        if (e.key === "ArrowLeft") state.keys.arrowLeft = true;
+        if (e.key === "ArrowRight") state.keys.arrowRight = true;
+      });
+
+      window.addEventListener("keyup", (e) => {
+        const k = e.key.toLowerCase();
+        if (k === "a") state.keys.a = false;
+        if (k === "d") state.keys.d = false;
+        if (e.key === "ArrowLeft") state.keys.arrowLeft = false;
+        if (e.key === "ArrowRight") state.keys.arrowRight = false;
+      });
+
+      // =========================================================================
+      // 6. ÇİZİM FONKSİYONLARI
+      // =========================================================================
+      function drawLightningPath(x1, y1, x2, y2, segments, jitter, color, glow, width) {
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ctx.strokeStyle = color;
+        ctx.shadowColor = glow;
+        ctx.shadowBlur = 18;
+        ctx.lineWidth = width;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const dist = Math.hypot(dx, dy) || 1;
+        const nx = -dy / dist;
+        const ny = dx / dist;
+
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        for (let i = 1; i < segments; i++) {
+          const t = i / segments;
+          const env = Math.sin(t * Math.PI);
+          const off = (Math.random() - 0.5) * 2 * jitter * env;
+          ctx.lineTo(x1 + dx * t + nx * off, y1 + dy * t + ny * off);
+        }
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawCastleStage(clashX, thorRatio, doomRatio) {
+        const sky = ctx.createLinearGradient(0, 0, 0, groundY);
+        sky.addColorStop(0, "#050914");
+        sky.addColorStop(0.55, "#0d182d");
+        sky.addColorStop(1, "#17253e");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, stageW, groundY);
+
+        if (state.lightningFlash > 0.01) {
+          ctx.save();
+          ctx.fillStyle = `rgba(219, 234, 254, ${Math.min(0.45, state.lightningFlash * 0.34)})`;
+          ctx.fillRect(0, 0, stageW, groundY);
+          ctx.restore();
+        }
+
+        // Ay ışığı halesi
+        const mx = stageW * 0.5;
+        const my = stageH * 0.21;
+        const moonGlow = ctx.createRadialGradient(mx, my, 8, mx, my, 155);
+        moonGlow.addColorStop(0, "rgba(226, 232, 240, 0.25)");
+        moonGlow.addColorStop(0.5, "rgba(148, 163, 184, 0.08)");
+        moonGlow.addColorStop(1, "rgba(15, 23, 42, 0)");
+        ctx.fillStyle = moonGlow;
+        ctx.beginPath();
+        ctx.arc(mx, my, 155, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Bulutlar
+        for (const c of state.clouds) {
+          ctx.fillStyle = c.shade;
+          ctx.beginPath();
+          ctx.ellipse(c.x, c.y, c.rx, c.ry, 0, 0, Math.PI * 2);
+          ctx.ellipse(c.x - c.rx * 0.45, c.y + 8, c.rx * 0.65, c.ry * 0.72, 0, 0, Math.PI * 2);
+          ctx.ellipse(c.x + c.rx * 0.45, c.y + 6, c.rx * 0.7, c.ry * 0.75, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Latveria gotik kalesi
+        const towerW = Math.max(54, stageW * 0.064);
+        const towerH = stageH * 0.44;
+        ctx.fillStyle = "#0b1220";
+        ctx.fillRect(stageW * 0.04, groundY - towerH, towerW, towerH);
+        ctx.fillRect(stageW * 0.96 - towerW, groundY - towerH, towerW, towerH);
+
+        const midW = stageW * 0.24;
+        ctx.fillRect(stageW * 0.5 - midW * 0.5, groundY - stageH * 0.29, midW, stageH * 0.29);
+
+        ctx.fillStyle = "#080d18";
+        const drawSpire = (cx, topY, halfW) => {
+          ctx.beginPath();
+          ctx.moveTo(cx - halfW, topY);
+          ctx.lineTo(cx, topY - 58);
+          ctx.lineTo(cx + halfW, topY);
+          ctx.closePath();
+          ctx.fill();
+        };
+        drawSpire(stageW * 0.04 + towerW * 0.5, groundY - towerH, towerW * 0.58);
+        drawSpire(stageW * 0.96 - towerW * 0.5, groundY - towerH, towerW * 0.58);
+        drawSpire(stageW * 0.5, groundY - stageH * 0.29, midW * 0.34);
+
+        // Amber pencereler
+        ctx.fillStyle = "rgba(251, 191, 36, 0.55)";
+        ctx.shadowColor = "rgba(245, 158, 11, 0.65)";
+        ctx.shadowBlur = 8;
+        const windows = [
+          [stageW * 0.04 + towerW * 0.35, groundY - towerH + 34],
+          [stageW * 0.04 + towerW * 0.35, groundY - towerH + 74],
+          [stageW * 0.96 - towerW * 0.65, groundY - towerH + 34],
+          [stageW * 0.96 - towerW * 0.65, groundY - towerH + 74],
+          [stageW * 0.5 - 24, groundY - stageH * 0.2],
+          [stageW * 0.5 + 14, groundY - stageH * 0.2]
+        ];
+        for (const [wx, wy] of windows) {
+          ctx.fillRect(wx, wy, 9, 16);
+        }
+        ctx.shadowBlur = 0;
+
+        // Islak taş zemin
+        const floorGrad = ctx.createLinearGradient(0, groundY, 0, stageH);
+        floorGrad.addColorStop(0, "#162136");
+        floorGrad.addColorStop(0.45, "#0d1423");
+        floorGrad.addColorStop(1, "#060911");
+        ctx.fillStyle = floorGrad;
+        ctx.fillRect(0, groundY, stageW, stageH - groundY);
+
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, groundY);
+        ctx.lineTo(stageW, groundY);
+        ctx.stroke();
+
+        for (let bx = 0; bx < stageW; bx += 68) {
+          ctx.beginPath();
+          ctx.moveTo(bx, groundY);
+          ctx.lineTo(bx - 16, stageH);
+          ctx.stroke();
+        }
+
+        // Hareketli sis bantları
+        for (const m of state.mistBands) {
+          const mistGrad = ctx.createRadialGradient(m.x, m.y, 8, m.x, m.y, m.rx);
+          mistGrad.addColorStop(0, `rgba(148, 163, 184, ${m.alpha})`);
+          mistGrad.addColorStop(1, "rgba(148, 163, 184, 0)");
+          ctx.fillStyle = mistGrad;
+          ctx.beginPath();
+          ctx.ellipse(m.x, m.y, m.rx, m.ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Zeminde mavi / yeşil / altın yansımalar
+        if (thorRatio > 0.01) {
+          const tRef = ctx.createRadialGradient(stageW * 0.28, groundY + 18, 6, stageW * 0.28, groundY + 18, 190 * thorRatio + 40);
+          tRef.addColorStop(0, `rgba(56, 189, 248, ${0.38 * thorRatio})`);
+          tRef.addColorStop(1, "rgba(56, 189, 248, 0)");
+          ctx.fillStyle = tRef;
+          ctx.fillRect(0, groundY, stageW, stageH - groundY);
+        }
+
+        if (doomRatio > 0.01) {
+          const dRef = ctx.createRadialGradient(stageW * 0.72, groundY + 18, 6, stageW * 0.72, groundY + 18, 190 * doomRatio + 40);
+          dRef.addColorStop(0, `rgba(16, 185, 129, ${0.38 * doomRatio})`);
+          dRef.addColorStop(1, "rgba(16, 185, 129, 0)");
+          ctx.fillStyle = dRef;
+          ctx.fillRect(0, groundY, stageW, stageH - groundY);
+        }
+
+        if (thorRatio > 0.01 || doomRatio > 0.01) {
+          const cRef = ctx.createRadialGradient(clashX, groundY + 20, 8, clashX, groundY + 20, 150);
+          cRef.addColorStop(0, "rgba(250, 204, 21, 0.28)");
+          cRef.addColorStop(1, "rgba(250, 204, 21, 0)");
+          ctx.fillStyle = cRef;
+          ctx.fillRect(0, groundY, stageW, stageH - groundY);
+        }
+
+        // Yağmur halkaları
+        for (const r of state.ripples) {
+          ctx.strokeStyle = `rgba(186, 230, 253, ${r.alpha})`;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.ellipse(r.x, r.y, r.rx, r.ry, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Yağmur damlaları
+        const tilt = 2.2 + state.windStrength * 9.5;
+        ctx.lineWidth = 1.3;
+        for (const d of state.rainDrops) {
+          ctx.strokeStyle = `rgba(186, 230, 253, ${d.alpha + state.windStrength * 0.12})`;
+          ctx.beginPath();
+          ctx.moveTo(d.x, d.y);
+          ctx.lineTo(d.x - tilt * (d.len / 12), d.y + d.len);
+          ctx.stroke();
+        }
+
+        // Doom zaferinde haritada esen rüzgar çizgileri
+        if (state.windStrength > 0.05) {
+          ctx.save();
+          for (const w of state.windStreaks) {
+            ctx.strokeStyle = `rgba(209, 250, 229, ${w.alpha * state.windStrength})`;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(w.x, w.y);
+            ctx.quadraticCurveTo(
+              w.x - w.len * 0.5,
+              w.y + Math.sin(state.time * 12 + w.x * 0.02) * 7,
+              w.x - w.len,
+              w.y
+            );
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+      }
+
+      function drawOdinSpirit(thorX) {
+        if (state.valhallaTimer <= 0 && !state.odinBlessingReady) return;
+
+        const ox = thorX + 46;
+        const oy = Math.max(66, groundY * 0.18) + Math.sin(state.time * 3.4) * 6;
+        const alpha = state.valhallaTimer > 0 ? 0.92 : 0.48;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.globalCompositeOperation = "lighter";
+
+        const halo = ctx.createRadialGradient(ox, oy, 8, ox, oy, 118);
+        halo.addColorStop(0, "rgba(254, 249, 195, 0.92)");
+        halo.addColorStop(0.5, "rgba(250, 204, 21, 0.36)");
+        halo.addColorStop(1, "rgba(250, 204, 21, 0)");
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(ox, oy, 118, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "rgba(254, 240, 138, 0.86)";
+        ctx.beginPath();
+        ctx.moveTo(ox - 28, oy + 42);
+        ctx.quadraticCurveTo(ox, oy - 36, ox + 28, oy + 42);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(ox, oy - 14, 13, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(ox - 11, oy - 6);
+        ctx.lineTo(ox + 11, oy - 6);
+        ctx.lineTo(ox + 2, oy + 22);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.shadowColor = "#facc15";
+        ctx.shadowBlur = 18;
+        ctx.fillRect(ox + 2, oy - 16, 6, 3);
+        ctx.restore();
+      }
+
+      function drawTwoWitches(thorX) {
+        if (state.witchesBindTimer <= 0 || state.phase !== "fighting") return;
+
+        const w1x = Math.max(28, thorX - 36);
+        const w2x = Math.max(14, thorX - 66);
+        const bob = Math.sin(state.time * 8) * 3;
+
+        // 1. Cadı: Doom'a benzeyen maskeli/kapüşonlu SARI kıyafetli cadı
+        ctx.save();
+        ctx.fillStyle = "rgba(0,0,0,0.45)";
+        ctx.beginPath();
+        ctx.ellipse(w1x, groundY + 2, 16, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const yellowRobe = ctx.createLinearGradient(w1x - 16, groundY - 78, w1x + 16, groundY);
+        yellowRobe.addColorStop(0, "#fde047");
+        yellowRobe.addColorStop(0.55, "#eab308");
+        yellowRobe.addColorStop(1, "#854d0e");
+        ctx.fillStyle = yellowRobe;
+        ctx.beginPath();
+        ctx.moveTo(w1x - 12, groundY - 76 + bob);
+        ctx.lineTo(w1x + 11, groundY - 76 + bob);
+        ctx.lineTo(w1x + 19, groundY - 2);
+        ctx.lineTo(w1x - 19, groundY - 2);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#ca8a04";
+        ctx.beginPath();
+        ctx.arc(w1x, groundY - 89 + bob, 12, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#fef08a";
+        ctx.fillRect(w1x - 2, groundY - 94 + bob, 11, 10);
+        ctx.fillStyle = "#10b981";
+        ctx.fillRect(w1x + 2, groundY - 91 + bob, 6, 2.5);
+        ctx.restore();
+
+        // 2. Cadı: MOR kıyafetli cadı
+        ctx.save();
+        ctx.fillStyle = "rgba(0,0,0,0.45)";
+        ctx.beginPath();
+        ctx.ellipse(w2x, groundY + 2, 16, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        const purpleRobe = ctx.createLinearGradient(w2x - 16, groundY - 78, w2x + 16, groundY);
+        purpleRobe.addColorStop(0, "#c084fc");
+        purpleRobe.addColorStop(0.55, "#7e22ce");
+        purpleRobe.addColorStop(1, "#3b0764");
+        ctx.fillStyle = purpleRobe;
+        ctx.beginPath();
+        ctx.moveTo(w2x - 12, groundY - 76 - bob);
+        ctx.lineTo(w2x + 11, groundY - 76 - bob);
+        ctx.lineTo(w2x + 20, groundY - 2);
+        ctx.lineTo(w2x - 20, groundY - 2);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#a855f7";
+        ctx.beginPath();
+        ctx.arc(w2x, groundY - 89 - bob, 11.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#581c87";
+        ctx.beginPath();
+        ctx.moveTo(w2x - 16, groundY - 95 - bob);
+        ctx.lineTo(w2x + 16, groundY - 95 - bob);
+        ctx.lineTo(w2x - 2, groundY - 122 - bob);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#fde047";
+        ctx.fillRect(w2x + 2, groundY - 91 - bob, 5, 2.5);
+        ctx.restore();
+
+        // Arkadan Thor'u bağlayan büyü halatları ve halkası
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        const wave = Math.sin(state.time * 15) * 5;
+
+        ctx.strokeStyle = "#facc15";
+        ctx.shadowColor = "#facc15";
+        ctx.shadowBlur = 14;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(w1x + 8, groundY - 82 + bob);
+        ctx.quadraticCurveTo(thorX - 14, groundY - 94 + wave, thorX + 4, groundY - 78);
+        ctx.stroke();
+
+        ctx.strokeStyle = "#c084fc";
+        ctx.shadowColor = "#a855f7";
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(w2x + 8, groundY - 82 - bob);
+        ctx.quadraticCurveTo(thorX - 24, groundY - 58 - wave, thorX + 2, groundY - 52);
+        ctx.stroke();
+
+        ctx.strokeStyle = "#f5d0fe";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(thorX, groundY - 64, 25, 9, 0.22, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawThorCharacter(x, y, powerRatio) {
+        const isWinner = state.winner === "thor";
+        const isLoser = state.winner === "doom";
+        const isDown = state.thorDownTimer > 0 && state.phase === "fighting";
+        const isValhalla = state.valhallaTimer > 0 && state.phase === "fighting";
+
+        const valhallaEnv = isValhalla
+          ? Math.sin(Math.min(1, (state.valhallaDuration - state.valhallaTimer) / state.valhallaDuration) * Math.PI)
+          : 0;
+
+        const liftY = isLoser ? state.loserAscent : valhallaEnv * 145;
+        const chestArch = valhallaEnv * 11;
+        const drawY = y - liftY;
+        const alpha = isLoser ? state.loserOpacity : 1;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, alpha);
+
+        ctx.fillStyle = "rgba(0, 0, 0, 0.52)";
+        ctx.beginPath();
+        ctx.ellipse(x, groundY + 2, isDown ? 56 : Math.max(16, 38 - valhallaEnv * 16), 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (isDown) {
+          ctx.translate(x - 6, groundY - 14);
+          ctx.rotate(-Math.PI * 0.44);
+          ctx.translate(-x, -(groundY - 58));
+        }
+
+        if (powerRatio > 0.05 || isWinner || isValhalla || state.odinBlessingReady) {
+          const glowR = 85 + powerRatio * 95 + valhallaEnv * 55;
+          const auraCol = isValhalla || state.odinBlessingReady
+            ? "rgba(250, 204, 21, 0.58)"
+            : "rgba(56, 189, 248, 0.52)";
+          const aura = ctx.createRadialGradient(x + chestArch, drawY - 78, 10, x + chestArch, drawY - 78, glowR);
+          aura.addColorStop(0, auraCol);
+          aura.addColorStop(1, "rgba(56, 189, 248, 0)");
+          ctx.fillStyle = aura;
+          ctx.beginPath();
+          ctx.arc(x + chestArch, drawY - 78, glowR, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Kırmızı pelerin
+        const windBillow = state.windStrength * 28;
+        const capeWave = Math.sin(state.time * (8 + state.windStrength * 14)) * (7 + state.windStrength * 10);
+        const capeGrad = ctx.createLinearGradient(x - 12, drawY - 112, x - 65 - windBillow, drawY - 10);
+        capeGrad.addColorStop(0, "#dc2626");
+        capeGrad.addColorStop(0.6, "#991b1b");
+        capeGrad.addColorStop(1, "#450a0a");
+        ctx.fillStyle = capeGrad;
+        ctx.beginPath();
+        ctx.moveTo(x - 10 + chestArch * 0.4, drawY - 112);
+        ctx.quadraticCurveTo(
+          x - 46 - windBillow * 0.6,
+          drawY - 72 + capeWave,
+          x - 56 - windBillow,
+          drawY - 16 + capeWave * 0.7
+        );
+        ctx.lineTo(x - 18 - windBillow * 0.35, drawY - 22);
+        ctx.closePath();
+        ctx.fill();
+
+        // Bacaklar
+        ctx.strokeStyle = "#1e293b";
+        ctx.lineWidth = 15;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(x - 8 + chestArch * 0.3, drawY - 56);
+        ctx.lineTo(x - 20, drawY - 16);
+        ctx.moveTo(x + 10 + chestArch * 0.3, drawY - 56);
+        ctx.lineTo(x + 22, drawY - 16);
+        ctx.stroke();
+
+        ctx.strokeStyle = "#334155";
+        ctx.lineWidth = 16;
+        ctx.beginPath();
+        ctx.moveTo(x - 20, drawY - 18);
+        ctx.lineTo(x - 24, drawY - 2);
+        ctx.moveTo(x + 22, drawY - 18);
+        ctx.lineTo(x + 26, drawY - 2);
+        ctx.stroke();
+
+        // Kaslı gövde
+        const torsoGrad = ctx.createLinearGradient(x - 28 + chestArch, drawY - 115, x + 34 + chestArch, drawY - 54);
+        torsoGrad.addColorStop(0, "#64748b");
+        torsoGrad.addColorStop(0.5, "#1e293b");
+        torsoGrad.addColorStop(1, "#0f172a");
+        ctx.fillStyle = torsoGrad;
+        ctx.beginPath();
+        ctx.moveTo(x - 28 + chestArch * 0.5, drawY - 112);
+        ctx.lineTo(x + 32 + chestArch, drawY - 114);
+        ctx.lineTo(x + 22 + chestArch * 0.6, drawY - 54);
+        ctx.lineTo(x - 18 + chestArch * 0.4, drawY - 54);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = "rgba(250, 204, 21, 0.72)";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(x + 6 + chestArch * 0.8, drawY - 106);
+        ctx.lineTo(x + 12 + chestArch * 0.8, drawY - 76);
+        ctx.moveTo(x - 4 + chestArch * 0.7, drawY - 94);
+        ctx.quadraticCurveTo(x + 14 + chestArch * 0.9, drawY - 92, x + 26 + chestArch, drawY - 98);
+        ctx.stroke();
+
+        ctx.fillStyle = "#ca8a04";
+        ctx.fillRect(x - 19 + chestArch * 0.4, drawY - 60, 42, 8);
+
+        // Kol & Mjolnir
+        const hammerUp = isWinner || state.yellowStrikeAnimTimer > 0;
+        const shoulderX = x + 12 + chestArch * 0.8;
+        const shoulderY = drawY - 102;
+        const handX = hammerUp ? x + 22 + chestArch : x + 38 + chestArch * 0.6;
+        const handY = hammerUp ? drawY - 154 : drawY - 88;
+
+        ctx.strokeStyle = "#f1c27d";
+        ctx.lineWidth = 12;
+        ctx.beginPath();
+        ctx.moveTo(shoulderX, shoulderY);
+        ctx.lineTo(handX, handY);
+        ctx.stroke();
+
+        ctx.strokeStyle = "#78350f";
+        ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.moveTo(handX - 6, handY + 6);
+        ctx.lineTo(handX + 8, handY - 10);
+        ctx.stroke();
+
+        const hx = hammerUp ? handX + 2 : handX + 10;
+        const hy = hammerUp ? handY - 16 : handY - 6;
+        ctx.fillStyle = state.odinBlessingReady || state.yellowStrikeEmpowered ? "#fde047" : "#94a3b8";
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(hx - 11, hy - 8, 22, 15, 3);
+        ctx.fill();
+        ctx.stroke();
+
+        // Baş, gözler & yara izi
+        const headX = x + 6 + chestArch * 0.7;
+        const headY = drawY - 132;
+
+        ctx.fillStyle = "#eab308";
+        ctx.beginPath();
+        ctx.arc(headX - 3, headY - 1, 16, Math.PI * 0.55, Math.PI * 1.95);
+        ctx.lineTo(headX - 18, headY + 12);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#f1c27d";
+        ctx.beginPath();
+        ctx.arc(headX, headY, 12.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.beginPath();
+        ctx.arc(headX, headY - 3, 13, Math.PI, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "#451a03";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(headX - 1, headY - 4);
+        ctx.lineTo(headX + 9, headY - 2);
+        ctx.stroke();
+
+        const eyeCol = isValhalla || state.odinBlessingReady ? "#fef08a" : "#e0f2fe";
+        const eyeGlow = isValhalla || state.odinBlessingReady ? "#facc15" : "#38bdf8";
+        ctx.fillStyle = eyeCol;
+        ctx.shadowColor = eyeGlow;
+        ctx.shadowBlur = 14 + powerRatio * 16;
+        ctx.fillRect(headX + 1, headY - 1, 7, 3.5);
+        ctx.shadowBlur = 0;
+
+        ctx.strokeStyle = "rgba(153, 27, 27, 0.78)";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(headX + 3, headY + 2);
+        ctx.lineTo(headX + 7, headY + 9);
+        ctx.stroke();
+
+        // Valhalla sırasında gözlerden aşağı inen sarı şimşekler
+        if (isValhalla) {
+          drawLightningPath(headX + 5, headY + 1, headX + 64, groundY - 4, 8, 18, "#ffffff", "#facc15", 4.2);
+          drawLightningPath(headX + 5, headY + 1, headX + 130, groundY - 4, 9, 22, "#fef08a", "#eab308", 3.4);
+        }
+
+        // Yeşil büyü halkaları (Thor yere düştüğünde)
+        if (isDown) {
+          ctx.save();
+          ctx.globalCompositeOperation = "lighter";
+          ctx.strokeStyle = "#34d399";
+          ctx.shadowColor = "#10b981";
+          ctx.shadowBlur = 14;
+          ctx.lineWidth = 3.2;
+          for (let r = 0; r < 3; r++) {
+            const ry = drawY - 35 - r * 26;
+            ctx.beginPath();
+            ctx.ellipse(x, ry, 28, 8, -0.25, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        ctx.restore();
+        return { handX, handY };
+      }
+
+      function drawDoomCharacter(x, y, powerRatio) {
+        const isWinner = state.winner === "doom";
+        const isLoser = state.winner === "thor";
+        const isDown = state.doomDownTimer > 0 && state.phase === "fighting";
+
+        const liftY = isLoser ? state.loserAscent : (isWinner ? state.doomAscent : 0);
+        const drawY = y - liftY;
+        const alpha = isLoser ? state.loserOpacity : 1;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, alpha);
+
+        ctx.fillStyle = "rgba(0, 0, 0, 0.52)";
+        ctx.beginPath();
+        ctx.ellipse(x, groundY + 2, isDown ? 56 : Math.max(16, 38 - liftY * 0.12), 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (isDown) {
+          ctx.translate(x + 8, groundY - 14);
+          ctx.rotate(Math.PI * 0.44);
+          ctx.translate(-x, -(groundY - 58));
+        }
+
+        if (powerRatio > 0.05 || isWinner) {
+          const glowR = 85 + powerRatio * 95 + (isWinner ? 55 : 0);
+          const aura = ctx.createRadialGradient(x, drawY - 78, 10, x, drawY - 78, glowR);
+          aura.addColorStop(0, "rgba(16, 185, 129, 0.56)");
+          aura.addColorStop(1, "rgba(16, 185, 129, 0)");
+          ctx.fillStyle = aura;
+          ctx.beginPath();
+          ctx.arc(x, drawY - 78, glowR, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const windPull = state.windStrength * 34;
+        const wave = Math.sin(state.time * (9 + state.windStrength * 14)) * (7 + state.windStrength * 11);
+        const cloakGrad = ctx.createLinearGradient(x - 16, drawY - 114, x - 62 - windPull, drawY - 8);
+        cloakGrad.addColorStop(0, "#10b981");
+        cloakGrad.addColorStop(0.55, "#047857");
+        cloakGrad.addColorStop(1, "#022c22");
+        ctx.fillStyle = cloakGrad;
+        ctx.beginPath();
+        ctx.moveTo(x + 12, drawY - 114);
+        ctx.lineTo(x - 24, drawY - 114);
+        ctx.lineTo(x - 56 - windPull, drawY - 12 + wave);
+        ctx.lineTo(x + 18, drawY - 8);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = "#334155";
+        ctx.lineWidth = 15;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(x - 10, drawY - 56);
+        ctx.lineTo(x - 20, drawY - 4);
+        ctx.moveTo(x + 10, drawY - 56);
+        ctx.lineTo(x + 20, drawY - 4);
+        ctx.stroke();
+
+        const armorGrad = ctx.createLinearGradient(x - 26, drawY - 112, x + 26, drawY - 54);
+        armorGrad.addColorStop(0, "#64748b");
+        armorGrad.addColorStop(0.5, "#334155");
+        armorGrad.addColorStop(1, "#0f172a");
+        ctx.fillStyle = armorGrad;
+        ctx.beginPath();
+        ctx.moveTo(x - 26, drawY - 112);
+        ctx.lineTo(x + 26, drawY - 112);
+        ctx.lineTo(x + 20, drawY - 54);
+        ctx.lineTo(x - 20, drawY - 54);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#475569";
+        ctx.fillRect(x - 21, drawY - 62, 42, 9);
+        ctx.fillStyle = "#34d399";
+        for (let k = -12; k <= 12; k += 12) {
+          ctx.beginPath();
+          ctx.arc(x + k, drawY - 57.5, 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const shoulderX = x - 14;
+        const shoulderY = drawY - 100;
+        const handX = isWinner ? x - 24 : x - 40;
+        const handY = isWinner ? drawY - 112 : drawY - 88;
+
+        ctx.strokeStyle = "#475569";
+        ctx.lineWidth = 11;
+        ctx.beginPath();
+        ctx.moveTo(shoulderX, shoulderY);
+        ctx.lineTo(handX, handY);
+        ctx.stroke();
+
+        const headX = x - 4;
+        const headY = drawY - 132;
+
+        ctx.fillStyle = "#065f46";
+        ctx.beginPath();
+        ctx.arc(headX + 2, headY, 16, 0, Math.PI * 2);
+        ctx.fill();
+
+        const maskGrad = ctx.createLinearGradient(headX - 13, headY - 13, headX + 10, headY + 13);
+        maskGrad.addColorStop(0, "#e2e8f0");
+        maskGrad.addColorStop(0.55, "#94a3b8");
+        maskGrad.addColorStop(1, "#475569");
+        ctx.fillStyle = maskGrad;
+        ctx.beginPath();
+        ctx.roundRect(headX - 12, headY - 12, 20, 24, 6);
+        ctx.fill();
+
+        ctx.fillStyle = "#1e293b";
+        const rivets = [
+          [headX - 9, headY - 9],
+          [headX + 4, headY - 9],
+          [headX - 9, headY + 8],
+          [headX + 4, headY + 8]
+        ];
+        for (const [rx, ry] of rivets) {
+          ctx.beginPath();
+          ctx.arc(rx, ry, 1.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ctx.fillStyle = "#6ee7b7";
+        ctx.shadowColor = "#10b981";
+        ctx.shadowBlur = 16 + powerRatio * 14;
+        ctx.fillRect(headX - 10, headY - 3, 8, 3.5);
+
+        const eyeBeam = ctx.createLinearGradient(headX - 10, headY - 1, headX - 38, headY + 2);
+        eyeBeam.addColorStop(0, "rgba(110, 231, 183, 0.55)");
+        eyeBeam.addColorStop(1, "rgba(16, 185, 129, 0)");
+        ctx.fillStyle = eyeBeam;
+        ctx.beginPath();
+        ctx.moveTo(headX - 10, headY - 3);
+        ctx.lineTo(headX - 38, headY - 9);
+        ctx.lineTo(headX - 38, headY + 7);
+        ctx.lineTo(headX - 10, headY + 1);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 1.6;
+        for (let g = 2; g <= 8; g += 3) {
+          ctx.beginPath();
+          ctx.moveTo(headX - 9, headY + g);
+          ctx.lineTo(headX - 2, headY + g);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+        return { handX, handY };
+      }
+
+      function drawClashBeams(thorHand, doomHand, clashX, clashY, thorRatio, doomRatio) {
+        if (thorRatio <= 0.01 && doomRatio <= 0.01) return;
+
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+
+        if (thorRatio > 0.01) {
+          const w = 5 + thorRatio * 24;
+          const grad = ctx.createLinearGradient(thorHand.handX, thorHand.handY, clashX, clashY);
+          grad.addColorStop(0, "#38bdf8");
+          grad.addColorStop(0.65, "#7dd3fc");
+          grad.addColorStop(1, "#fef08a");
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = w;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(thorHand.handX, thorHand.handY);
+          ctx.lineTo(clashX, clashY);
+          ctx.stroke();
+
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = Math.max(2, w * 0.32);
+          ctx.beginPath();
+          ctx.moveTo(thorHand.handX, thorHand.handY);
+          ctx.lineTo(clashX, clashY);
+          ctx.stroke();
+        }
+
+        if (doomRatio > 0.01) {
+          const w = 5 + doomRatio * 24;
+          const grad = ctx.createLinearGradient(doomHand.handX, doomHand.handY, clashX, clashY);
+          grad.addColorStop(0, "#10b981");
+          grad.addColorStop(0.65, "#34d399");
+          grad.addColorStop(1, "#a7f3d0");
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = w;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(doomHand.handX, doomHand.handY);
+          ctx.lineTo(clashX, clashY);
+          ctx.stroke();
+
+          ctx.strokeStyle = "#ecfdf5";
+          ctx.lineWidth = Math.max(2, w * 0.32);
+          ctx.beginPath();
+          ctx.moveTo(doomHand.handX, doomHand.handY);
+          ctx.lineTo(clashX, clashY);
+          ctx.stroke();
+        }
+
+        const r = 14 + (thorRatio + doomRatio) * 18 + Math.sin(state.time * 28) * 3;
+        const orb = ctx.createRadialGradient(clashX, clashY, 2, clashX, clashY, r * 1.8);
+        orb.addColorStop(0, "#ffffff");
+        orb.addColorStop(0.35, "#fde047");
+        orb.addColorStop(0.7, thorRatio >= doomRatio ? "rgba(56, 189, 248, 0.7)" : "rgba(16, 185, 129, 0.7)");
+        orb.addColorStop(1, "rgba(255, 255, 255, 0)");
+
+        ctx.fillStyle = orb;
+        ctx.beginPath();
+        ctx.arc(clashX, clashY, r * 1.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawDoomWinInscription() {
+        if (state.phase !== "victory" || state.winner !== "doom") return;
+        if (state.doomSpellTextAlpha <= 0.02) return;
+
+        const a = Math.min(1, state.doomSpellTextAlpha);
+        const fontSize = Math.max(38, Math.min(82, Math.round(stageW * 0.072)));
+        const tx = stageW * 0.5;
+        const ty = Math.max(88, stageH * 0.25);
+
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ctx.font = `900 ${fontSize}px system-ui, -apple-system, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        ctx.strokeStyle = `rgba(52, 211, 153, ${0.45 * a})`;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(tx, ty, fontSize * 2.15 * a, fontSize * 0.72 * a, Math.sin(state.time * 2) * 0.04, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.shadowColor = "#10b981";
+        ctx.shadowBlur = 28;
+        ctx.strokeStyle = `rgba(167, 243, 208, ${a})`;
+        ctx.lineWidth = 4;
+        ctx.strokeText("Doom win", tx, ty);
+
+        ctx.fillStyle = `rgba(16, 185, 129, ${a})`;
+        ctx.fillText("Doom win", tx, ty);
+
+        ctx.fillStyle = `rgba(209, 250, 229, ${a * 0.85})`;
+        ctx.fillText("Doom win", tx, ty);
+        ctx.restore();
+      }
+
+      // =========================================================================
+      // 7. ANA DÖNGÜ
+      // =========================================================================
+      let lastNow = performance.now();
+
+      function loop(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
+        lastNow = now;
+        state.time += dt;
+
+        // Klavye güç kontrolü
+        if (state.phase === "fighting") {
+          const deltaPower = 78 * dt;
+          let dirty = false;
+
+          if (state.keys.d && state.thorPower < MAX_POWER) {
+            state.thorPower = Math.min(MAX_POWER, state.thorPower + deltaPower);
+            dirty = true;
+          }
+          if (state.keys.a && state.thorPower > 0) {
+            state.thorPower = Math.max(0, state.thorPower - deltaPower);
+            dirty = true;
+          }
+          if (state.keys.arrowRight && state.doomPower < MAX_POWER) {
+            state.doomPower = Math.min(MAX_POWER, state.doomPower + deltaPower);
+            dirty = true;
+          }
+          if (state.keys.arrowLeft && state.doomPower > 0) {
+            state.doomPower = Math.max(0, state.doomPower - deltaPower);
+            dirty = true;
+          }
+
+          if (dirty) syncUi();
+        }
+
+        // Süreç sayaçları
+        state.valhallaCooldown = Math.max(0, state.valhallaCooldown - dt);
+        state.yellowStrikeCooldown = Math.max(0, state.yellowStrikeCooldown - dt);
+        state.yellowStrikeAnimTimer = Math.max(0, state.yellowStrikeAnimTimer - dt);
+        state.greenChainCooldown = Math.max(0, state.greenChainCooldown - dt);
+        state.greenChainAnimTimer = Math.max(0, state.greenChainAnimTimer - dt);
+        state.witchesCooldown = Math.max(0, state.witchesCooldown - dt);
+        state.witchesBindTimer = Math.max(0, state.witchesBindTimer - dt);
+        state.doomDownTimer = Math.max(0, state.doomDownTimer - dt);
+        state.thorDownTimer = Math.max(0, state.thorDownTimer - dt);
+        state.lightningFlash = Math.max(0, state.lightningFlash - dt * 2.1);
+        state.groundShake = Math.max(0, state.groundShake - dt * 0.95);
+        state.screenShake = Math.max(0, state.screenShake - dt * 24);
+
+        const { thorX, doomX } = getAnchors();
+
+        // Valhalla yükselişi
+        if (state.valhallaTimer > 0 && state.phase === "fighting") {
+          state.valhallaTimer = Math.max(0, state.valhallaTimer - dt);
+          state.skyBoltTimer -= dt;
+
+          if (state.skyBoltTimer <= 0) {
+            state.skyBoltTimer = 0.24;
+            const bx = 40 + Math.random() * (stageW - 80);
+            addArcBolt(bx, 0, bx + (Math.random() - 0.5) * 90, groundY, "#ffffff", "#facc15", 3.6, 0.2);
+            state.lightningFlash = Math.max(state.lightningFlash, 0.55);
+            audio.playLightning(0.65);
+          }
+
+          if (Math.random() < 0.55) {
+            emitGoldenSparkles(thorX + 12, groundY - 150, 2);
+          }
+
+          if (state.valhallaTimer === 0) {
+            state.odinBlessingReady = true;
+            state.screenShake = Math.max(state.screenShake, 18);
+            audio.playLightning(1.0);
+            addWave(thorX, groundY - 40, 175, "#fde047", 0.7);
+          }
+        }
+
+        if (state.witchesBindTimer > 0 && state.phase === "fighting" && Math.random() < 0.45) {
+          emitSparks(thorX, groundY - 68, 2, ["#facc15", "#c084fc", "#f5d0fe"], 140, 40);
+        }
+
+        // Kapışma & süpernova
+        if (state.phase === "fighting") {
+          if (state.thorPower >= MAX_POWER && state.doomPower >= MAX_POWER) {
+            state.phase = "buildup";
+            state.buildupTimer = 0.85;
+            state.screenShake = 18;
+            audio.playSpellCast(true);
+          } else {
+            const diff = state.thorPower - state.doomPower;
+            const targetPos = Math.max(0.18, Math.min(0.82, 0.5 + (diff / MAX_POWER) * 0.32));
+            state.clashPos += (targetPos - state.clashPos) * Math.min(1, dt * 8);
+
+            if (Math.abs(diff) > 1) {
+              const dps = (Math.abs(diff) / MAX_POWER) * 8.5;
+              if (diff > 0) {
+                state.doomHp = Math.max(0, state.doomHp - dps * dt);
+                if (state.doomHp <= 0) finishMatch("thor");
+              } else {
+                state.thorHp = Math.max(0, state.thorHp - dps * dt);
+                if (state.thorHp <= 0) finishMatch("doom");
+              }
+            }
+          }
+        } else if (state.phase === "buildup") {
+          state.buildupTimer -= dt;
+          state.screenShake = 16 + (0.85 - state.buildupTimer) * 24;
+          emitSparks(stageW * 0.5, groundY - 76, 8, ["#ffffff", "#fde047", "#38bdf8", "#34d399"], 360, 120);
+
+          if (state.buildupTimer <= 0) {
+            state.phase = "exploding";
+            state.explosionTimer = 0.95;
+            state.explosionRadius = 24;
+            state.lightningFlash = 1.0;
+            state.screenShake = 48;
+            audio.playSupernova();
+            addWave(stageW * 0.5, groundY - 76, Math.max(stageW, stageH) * 0.72, "#fde047", 0.9);
+            addWave(stageW * 0.5, groundY - 76, Math.max(stageW, stageH) * 0.55, "#38bdf8", 0.8);
+            emitSparks(stageW * 0.5, groundY - 76, 110, ["#ffffff", "#fde047", "#38bdf8", "#34d399", "#fb7185"], 560, 180);
+          }
+        } else if (state.phase === "exploding") {
+          state.explosionTimer -= dt;
+          state.explosionRadius += Math.max(stageW, stageH) * 1.45 * dt;
+          state.screenShake = Math.max(state.screenShake, state.explosionTimer * 35);
+
+          if (state.explosionTimer <= 0) {
+            decideSupernovaWinner();
+          }
+        } else if (state.phase === "victory") {
+          state.victoryTimer += dt;
+          state.loserAscent += 68 * dt;
+          state.loserOpacity = Math.max(0, 1 - state.loserAscent / 250);
+
+          const loserX = state.winner === "thor" ? doomX : thorX;
+          const loserY = groundY - 72 - state.loserAscent;
+          if (state.loserOpacity > 0.05 && Math.random() < 0.75) {
+            emitGoldenSparkles(loserX, loserY, 4);
+          }
+
+          if (state.winner === "thor") {
+            state.windStrength = Math.max(0.15, state.windStrength - dt * 0.25);
+            state.skyBoltTimer -= dt;
+            if (state.skyBoltTimer <= 0) {
+              state.skyBoltTimer = 0.36;
+              const bx = 80 + Math.random() * (stageW - 160);
+              addArcBolt(bx, 0, bx + (Math.random() - 0.5) * 70, groundY, "#ffffff", "#fde047", 4.2, 0.24);
+              state.lightningFlash = Math.max(state.lightningFlash, 0.45);
+              audio.playLightning(0.7);
+            }
+          } else if (state.winner === "doom") {
+            state.doomAscent = Math.min(76, state.doomAscent + 46 * dt);
+            state.doomSpellTextAlpha = Math.min(1, state.doomSpellTextAlpha + dt * 1.15);
+            state.windStrength = Math.min(1, state.windStrength + dt * 1.4);
+          }
+
+          const rem = Math.max(0, Math.ceil(state.restartCountdown - state.victoryTimer));
+          victoryDesc.textContent = state.winner === "thor"
+            ? `Mjolnir göğe kalktı, şimşekler çaktı! ${rem}s içinde yeniden başlıyor...`
+            : `Doctor Doom yükseldi ve rüzgar esti! ${rem}s içinde yeniden başlıyor...`;
+
+          if (state.victoryTimer >= state.restartCountdown) {
+            resetSimulation();
+          }
+        }
+
+        // Çevre ve parçacık güncellemesi
+        const rainMult = 1 + state.windStrength * 2.4;
+        const driftX = 45 + state.windStrength * 460;
+
+        for (const d of state.rainDrops) {
+          d.y += d.speed * rainMult * dt;
+          d.x -= driftX * dt * 0.45;
+          if (d.y > groundY) {
+            if (Math.random() < 0.25 && state.ripples.length < 28) {
+              state.ripples.push({
+                x: d.x,
+                y: groundY + 2 + Math.random() * (stageH - groundY - 8),
+                rx: 2,
+                ry: 1,
+                alpha: 0.45
+              });
+            }
+            d.y = -15;
+            d.x = Math.random() * (stageW + 180);
+          }
+          if (d.x < -30) {
+            d.x = stageW + 20;
+          }
+        }
+
+        for (let i = state.ripples.length - 1; i >= 0; i--) {
+          const r = state.ripples[i];
+          r.rx += 26 * dt;
+          r.ry += 9 * dt;
+          r.alpha -= 0.9 * dt;
+          if (r.alpha <= 0) state.ripples.splice(i, 1);
+        }
+
+        for (const c of state.clouds) {
+          c.x += (c.speed + state.windStrength * 65) * dt;
+          if (c.x - c.rx > stageW + 40) c.x = -c.rx - 40;
+        }
+
+        for (const m of state.mistBands) {
+          m.x += (m.speed + state.windStrength * 90) * dt;
+          if (m.x - m.rx > stageW + 60) m.x = -m.rx - 60;
+        }
+
+        if (state.windStrength > 0.05) {
+          for (const w of state.windStreaks) {
+            w.x -= w.speed * (0.6 + state.windStrength) * dt;
+            if (w.x + w.len < 0) {
+              w.x = stageW + w.len;
+              w.y = 24 + Math.random() * (groundY - 36);
+            }
+          }
+        }
+
+        for (let i = state.sparks.length - 1; i >= 0; i--) {
+          const s = state.sparks[i];
+          s.life -= dt;
+          if (s.life <= 0) {
+            state.sparks.splice(i, 1);
+            continue;
+          }
+          s.vy += 540 * dt;
+          s.x += (s.vx - state.windStrength * 140) * dt;
+          s.y += s.vy * dt;
+          if (s.y > groundY) {
+            s.y = groundY;
+            s.vy *= -0.45;
+            s.vx *= 0.78;
+          }
+        }
+
+        for (let i = state.goldenSparkles.length - 1; i >= 0; i--) {
+          const sp = state.goldenSparkles[i];
+          sp.life -= dt;
+          if (sp.life <= 0) {
+            state.goldenSparkles.splice(i, 1);
+            continue;
+          }
+          sp.x += (sp.vx + Math.sin(state.time * 9 + i) * 28) * dt;
+          sp.y += sp.vy * dt;
+        }
+
+        for (let i = state.shockwaves.length - 1; i >= 0; i--) {
+          const sw = state.shockwaves[i];
+          sw.life -= dt;
+          if (sw.life <= 0) {
+            state.shockwaves.splice(i, 1);
+            continue;
+          }
+          sw.r = 8 + (sw.maxR - 8) * (1 - sw.life / sw.maxLife);
+        }
+
+        for (let i = state.bolts.length - 1; i >= 0; i--) {
+          state.bolts[i].life -= dt;
+          if (state.bolts[i].life <= 0) state.bolts.splice(i, 1);
+        }
+
+        audio.syncStreams(state.thorPower, state.doomPower, state.windStrength);
+        syncUi();
+
+        // Sahne çizimi
+        const thorRatio = state.thorPower / MAX_POWER;
+        const doomRatio = state.doomPower / MAX_POWER;
+        const clashX = thorX + (doomX - thorX) * state.clashPos;
+        const clashY = groundY - 78;
+
+        ctx.save();
+        const totalShake = state.screenShake + state.groundShake * 14;
+        if (totalShake > 0.25) {
+          ctx.translate((Math.random() - 0.5) * totalShake * 1.4, (Math.random() - 0.5) * totalShake * 1.1);
+        }
+
+        drawCastleStage(clashX, thorRatio, doomRatio);
+        drawOdinSpirit(thorX);
+        drawTwoWitches(thorX);
+
+        const thorHand = drawThorCharacter(thorX, groundY, thorRatio);
+        const doomHand = drawDoomCharacter(doomX, groundY, doomRatio);
+
+        if (state.phase === "fighting" || state.phase === "buildup") {
+          drawClashBeams(thorHand, doomHand, clashX, clashY, thorRatio, doomRatio);
+        }
+
+        for (const b of state.bolts) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, b.life / b.maxLife);
+          drawLightningPath(b.x1, b.y1, b.x2, b.y2, 9, 24, b.color, b.glow, b.width);
+          ctx.restore();
+        }
+
+        for (const sw of state.shockwaves) {
+          const a = Math.max(0, sw.life / sw.maxLife);
+          ctx.save();
+          ctx.globalCompositeOperation = "lighter";
+          ctx.strokeStyle = sw.color;
+          ctx.globalAlpha = a * 0.85;
+          ctx.lineWidth = 4 * a + 1;
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        for (const s of state.sparks) {
+          ctx.save();
+          ctx.globalCompositeOperation = "lighter";
+          ctx.globalAlpha = Math.max(0, s.life / s.maxLife);
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.radius * 0.55, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        for (const sp of state.goldenSparkles) {
+          ctx.save();
+          ctx.globalCompositeOperation = "lighter";
+          ctx.globalAlpha = Math.max(0, sp.life / sp.maxLife);
+          ctx.fillStyle = sp.color;
+          ctx.shadowColor = "#facc15";
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        if (state.phase === "exploding") {
+          const midX = stageW * 0.5;
+          const midY = groundY - 76;
+          const expAlpha = Math.max(0, state.explosionTimer / 0.95);
+          ctx.save();
+          ctx.globalCompositeOperation = "lighter";
+          const blast = ctx.createRadialGradient(midX, midY, 12, midX, midY, Math.max(40, state.explosionRadius));
+          blast.addColorStop(0, `rgba(255, 255, 255, ${expAlpha})`);
+          blast.addColorStop(0.35, `rgba(253, 224, 71, ${expAlpha * 0.85})`);
+          blast.addColorStop(0.7, `rgba(56, 189, 248, ${expAlpha * 0.5})`);
+          blast.addColorStop(1, "rgba(16, 185, 129, 0)");
+          ctx.fillStyle = blast;
+          ctx.beginPath();
+          ctx.arc(midX, midY, Math.max(40, state.explosionRadius), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        drawDoomWinInscription();
+
+        ctx.restore();
+        requestAnimationFrame(loop);
+      }
+
+      syncUi();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
